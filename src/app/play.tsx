@@ -1,7 +1,7 @@
 import { colors } from "@/consts/colors";
 import { styles } from "@/styles/play";
-import type { Board } from "@/types/game";
-import { generateBoard } from "@/utils/generateBoard";
+import type { GameState } from "@/types/game";
+import { generateGameState } from "@/utils/generateGameState";
 import { useState } from "react";
 import { PixelRatio, useWindowDimensions, View } from "react-native";
 
@@ -10,8 +10,8 @@ const boardColumns = 9;
 const minimumPadding = 200;
 
 export default function Play() {
-  const [gameMap] = useState<Board>(() =>
-    generateBoard(boardRows, boardColumns),
+  const [gameMap] = useState<GameState>(() =>
+    generateGameState(boardRows, boardColumns),
   );
 
   const { width, height } = useWindowDimensions();
@@ -26,7 +26,7 @@ export default function Play() {
   return (
     <View style={styles.container}>
       <View style={{ width: gridSize, height: gridSize }}>
-        {gameMap.map((row, rowIndex) => (
+        {gameMap.board.tiles.map((row, rowIndex) => (
           <View key={rowIndex} style={styles.row}>
             {row.map((tile, columnIndex) => (
               <View
@@ -40,7 +40,7 @@ export default function Play() {
                   <View
                     style={[
                       styles.occupant,
-                      { backgroundColor: colors[tile.occupant] },
+                      { backgroundColor: colors[tile.occupant.name] },
                     ]}
                   />
                 )}
