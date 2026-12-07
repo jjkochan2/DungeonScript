@@ -12,7 +12,7 @@ export default function Inventory({ inventory }: Props) {
 			<Text>Inventory</Text>
 			{inventory.map((item, index) => (
 				<View key={`${item}-${index}`}>
-					<Text>{item}</Text>
+					<Text>{item.item} x{item.quantity}</Text>
 				</View>
 			))}
 		</View>

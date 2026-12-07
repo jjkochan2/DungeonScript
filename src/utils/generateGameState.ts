@@ -1,12 +1,12 @@
-import type { GameState, Item } from "@/types/game";
+import type { GameState, Inventory } from "@/types/game";
 import { generateBoard } from "./generateBoard";
 import { generatePlayer } from "./generatePlayer";
 
-export function generateGameState(boardRows: number = 9, boardColumns: number = 9): GameState {
+export function generateGameState(boardRows: number = 13, boardColumns: number = 13): GameState {
 	const board = generateBoard(boardRows, boardColumns)
 	const player = generatePlayer(board)
 	board.tiles[player.row][player.col].occupant = player;
-	const inventory: Item[] = ["apple", "gold"]
+	const inventory: Inventory = []
 
 	return {
 		board,

@@ -46,4 +46,4 @@ export type Direction = "up" | "down" | "left" | "right";
 
 export type Item = "wood" | "stone" | "gold" | "apple" | "pearl"
 
-export type Inventory = Item[];
+export type Inventory = { item: Item, quantity: number }[];

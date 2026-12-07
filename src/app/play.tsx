@@ -1,5 +1,6 @@
 import GameState from "@/components/gameState";
 import { Direction } from "@/types/game";
+import { act } from "@/utils/act";
 import { generateGameState } from "@/utils/generateGameState";
 import { movePlayer } from "@/utils/movePlayer";
 import { useEffect, useState } from "react";
@@ -11,6 +12,17 @@ export default function Play() {
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
+
+      if (event.code === "Space") {
+        event.preventDefault();
+
+        // Spacebar action goes here
+        setGameState((previousState) =>
+          act(previousState),
+        );
+        return;
+      }
+
       let direction: Direction | null = null;
 
       if (event.key === "ArrowUp") direction = "up";
