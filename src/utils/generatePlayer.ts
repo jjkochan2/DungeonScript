@@ -6,6 +6,7 @@ export function generatePlayer(board: Board): Player {
 	return {
 		row: center.row,
 		col: center.col,
-		name: "player"
+		name: "player",
+		facing: "up",
 	};
 }

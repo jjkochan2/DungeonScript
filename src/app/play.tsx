@@ -1,54 +1,38 @@
-import { colors } from "@/consts/colors";
-import { styles } from "@/styles/play";
-import type { GameState } from "@/types/game";
+import GameState from "@/components/gameState";
+import { Direction } from "@/types/game";
 import { generateGameState } from "@/utils/generateGameState";
-import { useState } from "react";
-import { PixelRatio, useWindowDimensions, View } from "react-native";
-
-const boardRows = 9;
-const boardColumns = 9;
-const minimumPadding = 200;
+import { movePlayer } from "@/utils/movePlayer";
+import { useEffect, useState } from "react";
 
 export default function Play() {
-  const [gameMap] = useState<GameState>(() =>
-    generateGameState(boardRows, boardColumns),
+  const [gameState, setGameState] = useState(() =>
+    generateGameState(),
   );
 
-  const { width, height } = useWindowDimensions();
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      let direction: Direction | null = null;
 
-  const tilePixelSize = Math.floor(
-    ((Math.min(width, height) - minimumPadding) * PixelRatio.get()) /
-    boardRows,
-  );
+      if (event.key === "ArrowUp") direction = "up";
+      else if (event.key === "ArrowDown") direction = "down";
+      else if (event.key === "ArrowLeft") direction = "left";
+      else if (event.key === "ArrowRight") direction = "right";
 
-  const gridSize = (tilePixelSize * boardRows) / PixelRatio.get();
+      if (direction !== null) {
+        event.preventDefault();
 
-  return (
-    <View style={styles.container}>
-      <View style={{ width: gridSize, height: gridSize }}>
-        {gameMap.board.tiles.map((row, rowIndex) => (
-          <View key={rowIndex} style={styles.row}>
-            {row.map((tile, columnIndex) => (
-              <View
-                key={`${rowIndex}-${columnIndex}`}
-                style={[
-                  styles.tile,
-                  tile.type === "water" ? styles.water : styles.land,
-                ]}
-              >
-                {tile.occupant && (
-                  <View
-                    style={[
-                      styles.occupant,
-                      { backgroundColor: colors[tile.occupant.name] },
-                    ]}
-                  />
-                )}
-              </View>
-            ))}
-          </View>
-        ))}
-      </View>
-    </View>
-  );
+        setGameState((previousState) =>
+          movePlayer(previousState, direction),
+        );
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  return <GameState gameState={gameState} />;
 }

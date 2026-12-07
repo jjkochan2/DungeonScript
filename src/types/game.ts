@@ -26,14 +26,24 @@ export type Board = {
 		row: number
 		col: number
 	}
+	rows: () => number
+	cols: () => number
 };
 
 export type Player = {
 	row: number;
 	col: number;
-	name: "player"
-}
+	name: "player";
+	facing: Direction
+};
 
 export type GameState = {
 	board: Board
-}
+	inventory: Inventory
+};
+
+export type Direction = "up" | "down" | "left" | "right";
+
+export type Item = "wood" | "stone" | "gold" | "apple" | "pearl"
+
+export type Inventory = Item[];

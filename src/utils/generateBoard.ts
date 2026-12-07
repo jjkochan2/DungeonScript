@@ -42,5 +42,7 @@ export function generateBoard(rows: number, columns: number): Board {
 			row: Math.floor(tiles.length / 2),
 			col: Math.floor(tiles[0].length / 2),
 		}),
+		rows: () => Math.floor(tiles.length),
+		cols: () => Math.floor(tiles[0].length)
 	};
 }
