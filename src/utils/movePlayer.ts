@@ -4,7 +4,7 @@ export function movePlayer(
 	gameState: GameState,
 	direction: Direction,
 ): GameState {
-	const { board, inventory } = gameState;
+	const { board, inventory, script } = gameState;
 
 	// Find the player's current position
 	const player = board.tiles
@@ -59,10 +59,10 @@ export function movePlayer(
 	tiles[row][col].occupant = playerOccupant;
 
 	return {
+		...gameState,
 		board: {
 			...board,
 			tiles,
 		},
-		inventory,
 	};
 }

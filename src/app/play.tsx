@@ -46,5 +46,5 @@ export default function Play() {
     };
   }, []);
 
-  return <GameState gameState={gameState} />;
+  return <GameState gameState={gameState} setGameState={setGameState}/>;
 }

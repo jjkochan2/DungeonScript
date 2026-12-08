@@ -1,4 +1,5 @@
-import { GameState, Item } from "@/types/game";
+import { GameState } from "@/types/game";
+import { harvestTarget } from "./harvestTarget";
 
 export function act(gameState: GameState): GameState {
 	const { tiles } = gameState.board;
@@ -33,47 +34,5 @@ export function act(gameState: GameState): GameState {
 
 	const target = tiles[row][col];
 
-	// Harvest tree
-	if (target.occupant?.name === "tree") {
-		const item: Item = "wood";
-		const existingItem = gameState.inventory.find(
-			(entry) => entry.item === item,
-		);
-
-		const inventory = existingItem
-			? gameState.inventory.map((entry) =>
-				entry.item === item
-					? { ...entry, quantity: entry.quantity + 1 }
-					: entry,
-			)
-			: [...gameState.inventory, { item, quantity: 1 }];
-
-		return {
-			...gameState,
-			inventory,
-		};
-	}
-
-	// Harvest stone
-	if (target.occupant?.name === "rock") {
-		const item: Item = "stone";
-		const existingItem = gameState.inventory.find(
-			(entry) => entry.item === item,
-		);
-
-		const inventory = existingItem
-			? gameState.inventory.map((entry) =>
-				entry.item === item
-					? { ...entry, quantity: entry.quantity + 1 }
-					: entry,
-			)
-			: [...gameState.inventory, { item, quantity: 1 }];
-
-		return {
-			...gameState,
-			inventory,
-		};
-	}
-
-	return gameState;
+	return harvestTarget(target, gameState);
 }

@@ -38,12 +38,37 @@ export type Player = {
 };
 
 export type GameState = {
-	board: Board
-	inventory: Inventory
+	board: Board;
+	inventory: Inventory;
+	script: Script;
+	dayNumber: number;
+	energy: number;
 };
 
 export type Direction = "up" | "down" | "left" | "right";
 
-export type Item = "wood" | "stone" | "gold" | "apple" | "pearl"
+export type TreeDrops = "wood" | "seed" | "apple"
+export type RockDrops = "stone" | "coal" | "gold"
+export type ShipWreckDrops = "wood" | "cloth" | "pearl"
+export type Drops = TreeDrops | RockDrops | ShipWreckDrops
 
-export type Inventory = { item: Item, quantity: number }[];
+export type Item = Drops
+
+export type Slot = { item: Item | null, quantity: number }
+
+export type Inventory = Slot[];
+
+export type MoveCommand = {
+	type: "move",
+	direction: Direction,
+	repeat: number
+}
+
+export type ActCommand = {
+	type: "act",
+	repeat: number
+}
+
+export type Command = MoveCommand | ActCommand
+
+export type Script = Command[];

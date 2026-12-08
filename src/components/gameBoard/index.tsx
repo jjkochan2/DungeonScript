@@ -1,6 +1,6 @@
 import { colors } from "@/consts/colors";
 import { Board } from "@/types/game";
-import { PixelRatio, Text, useWindowDimensions, View } from "react-native";
+import { PixelRatio, useWindowDimensions, View } from "react-native";
 import Player from "../player";
 import { styles } from "./styles";
 
